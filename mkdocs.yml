@@ -51,6 +51,7 @@ nav:
       - Open-Jev DeBERTa v3 large: models/open-jev-deberta-v3-large.md
       - Strands Decider 2B: models/strands-decider-2b.md
       - Decision 2.0 Sol 2B: models/decision-2.0-sol-2b.md
+      - Decision 2.0 Eos 0.8B: models/decision-2.0-eos-0.8b.md
       - DecisionTune 1.0: models/decisiontune-1.0.md
       - FRIDA-Decisions: models/frida-decisions.md
   - Library guide: LIBRARY.md

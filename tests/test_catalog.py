@@ -10,6 +10,7 @@ from decision_toolkit import catalog
 from decision_toolkit.errors import ModelNotFoundError
 
 EXPECTED_IDS = {
+    "decision-2.0-eos-0.8b",
     "decision-2.0-sol-2b",
     "decisiontune-1.0",
     "frida-decisions",
@@ -138,3 +139,10 @@ def test_gliner_mobile_is_an_edge_variant_of_the_existing_model():
     mobile = catalog.select_variant(model, "q4f16-mobile")
     assert mobile.role == "edge"
     assert mobile.size_mb < model.default_variant.size_mb
+
+
+def test_decision2_eos_defaults_to_q8():
+    model = catalog.get("decision-2.0-eos-0.8b")
+    assert {variant.name for variant in model.variants} == {"q8", "q4f16"}
+    assert model.default_variant.name == "q8"
+    assert catalog.select_variant(model, "q4f16").role == "edge"

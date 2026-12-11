@@ -169,6 +169,7 @@ as a placeholder.
 | `open-jev-deberta-v3-large` | `open-jev` | Open-Jev DeBERTa v3 large reproduction; 0.854 in-domain (241 ms) | `fp16`* (884 MB); `fp32` (1758 MB); `q4` (487 MB); `q4f16` (357 MB) |
 | `strands-decider-2b` | `strands-decider` | reference fixture match (719 ms) | `q4f16`* (1114 MB); `q8` (1821 MB) |
 | `decision-2.0-sol-2b` | `decision2` | 29.5 on Decision Index 0.2.1; 52.1 JevArena; q4f16/q8 Δp ≤ 0.037 (704 ms) | `q4f16`* (1047 MB); `q8` (1722 MB) |
+| `decision-2.0-eos-0.8b` | `decision2` | 20.1 on Decision Index 0.2.1; 53.9 JevArena; q4f16 vs q8 score Δp 0.113 (612 ms q8) | `q8`* (697 MB); `q4f16` (440 MB) |
 | `decisiontune-1.0` | `decision-tune` | 29.57 on Decision Index 0.2.1; card example reproduced (105 ms) | `fp32`* (1507 MB) |
 | `frida-decisions` | `frida` | 0.893 razvilka bf16 / 0.891 int8; matches official OnnxJudge (467 ms) | `int8`* (1199 MB) |
 

@@ -58,6 +58,9 @@ one smoke case per model):
 
 Full evidence: `bench/results/2026-12-11-phase1.json`.
 
+Eos 0.8B follow-up: q8 p50 612.1 ms (p95 612.1), parity 1/1
+(`bench/results/2026-12-11-eos.json`).
+
 2026-10-21 audit of the three added models (Python 3.13.2, ONNX Runtime
 1.31.0, post-warmup, one smoke case):
 

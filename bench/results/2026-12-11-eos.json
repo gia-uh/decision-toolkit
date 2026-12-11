@@ -1,0 +1,61 @@
+{
+  "suite": "bench/suites/smoke.jsonl",
+  "generated_at": "2026-12-11T22:17:36+00:00",
+  "repeats": 2,
+  "environment": {
+    "python": "3.13.2",
+    "platform": "Linux-6.14.6-061406-generic-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "onnxruntime": "1.31.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.4"
+  },
+  "models": {
+    "decision-2.0-eos-0.8b": {
+      "variant": "q8",
+      "cases": 1,
+      "parity": {
+        "cases": 1,
+        "matched": 1,
+        "accuracy": 1.0
+      },
+      "latency_ms": {
+        "runs": 2,
+        "p50": 612.0552680004039,
+        "p95": 612.1377764004137
+      },
+      "calibration": null,
+      "results": [
+        {
+          "id": "decision-2.0-eos-returns",
+          "matched": true,
+          "expected": {
+            "route": "returns"
+          },
+          "actual": {
+            "route": "returns"
+          },
+          "types": {
+            "route": "choice"
+          },
+          "confidence": {
+            "route": 0.9972347782059761
+          },
+          "latency_ms": [
+            611.963592000393,
+            612.1469440004148
+          ],
+          "usage": {
+            "input_tokens": 73,
+            "output_tokens": 125,
+            "total_tokens": 198,
+            "estimated": true
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      ]
+    }
+  },
+  "ok": true
+}

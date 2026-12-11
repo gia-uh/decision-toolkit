@@ -799,6 +799,87 @@ CATALOG: tuple[CatalogModel, ...] = (
         ),
     ),
     CatalogModel(
+        id="decision-2.0-eos-0.8b",
+        name="Decision 2.0 Eos 0.8B",
+        adapter="decision2",
+        license="apache-2.0",
+        params="0.75B",
+        architecture="Qwen3.5-0.8B + candidate head",
+        languages="en",
+        status="m0",
+        capabilities=Capabilities(languages=("en",), max_context_tokens=16384),
+        notes="The 0.8B Decision 2.0 model: same segmented prompt and CandidateHead "
+              "readout as Sol, choice/noul/score, 16k context. q8 is the default "
+              "quality build; q4f16 is the edge build and shifts score probabilities.",
+        variants=(
+            Variant(
+                name="q8",
+                repo="onnx-community/Decision-2.0-Eos-0.8B-ONNX",
+                files={
+                    "model": "onnx/model_quantized.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                extra_files=("onnx/model_quantized.onnx_data",),
+                quant="int8",
+                size_mb=697.1,
+                role="default",
+                revision="6369be38417edb4e1169ad6c42e2b3b848ad7807",
+                sha256={
+                    "model": "113e5981ce1ab913388f585b3edf4eb3a9d490829f4ee5a5de2843bb73b31779",
+                    "tokenizer": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+                    "config": "4c178792c64c56726ad846f17f8b9b0a044eb109dc373878b3f6c137d311b9a5",
+                },
+                extra_sha256={
+                    "onnx/model_quantized.onnx_data": "7762919ced5afbbb42f383afc23ae88ee6e75018792065b2b0e720d8c190aa51",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=612.1,
+                parity={
+                    "baseline": "PyTorch reference (onnx-community card)",
+                    "cases": 11,
+                    "max_probability_delta": 0.032,
+                    "top1_changed": 0,
+                    "note": "card: 0.050 max on 30 typed-decisions questions; "
+                            "local one-question smoke p50 is 603.5 ms",
+                },
+            ),
+            Variant(
+                name="q4f16",
+                repo="onnx-community/Decision-2.0-Eos-0.8B-ONNX",
+                files={
+                    "model": "onnx/model_q4f16.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                extra_files=("onnx/model_q4f16.onnx_data",),
+                quant="q4/fp16",
+                size_mb=440.5,
+                role="edge",
+                revision="6369be38417edb4e1169ad6c42e2b3b848ad7807",
+                sha256={
+                    "model": "00f5f93d6d26d89c89e84abecbba393cfbd7dd6785823ae7d2f12e39b5ad96ac",
+                    "tokenizer": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+                    "config": "4c178792c64c56726ad846f17f8b9b0a044eb109dc373878b3f6c137d311b9a5",
+                },
+                extra_sha256={
+                    "onnx/model_q4f16.onnx_data": "d1a21bf1c95aec97bb3a544b739bf00d0a30ebabd6ec357828467a1692e0cbf4",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=407.4,
+                parity={
+                    "baseline": "PyTorch reference (onnx-community card)",
+                    "cases": 11,
+                    "max_probability_delta": 0.104,
+                    "top1_changed": 0,
+                    "note": "local q4f16 vs q8 differs up to 0.113 on the score "
+                            "distribution; choice/noul stay within 0.001. Use q8 "
+                            "when score probabilities matter.",
+                },
+            ),
+        ),
+    ),
+    CatalogModel(
         id="decisiontune-1.0",
         name="DecisionTune 1.0",
         adapter="decision-tune",

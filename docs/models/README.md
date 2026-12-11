@@ -15,6 +15,7 @@ known limitations.
 | [Open-Jev DeBERTa v3 large](open-jev-deberta-v3-large.md) | `open-jev` | fp16* · 884 MB; fp32 · 1758 MB; q4 · 487 MB; q4f16 · 357 MB | `7c79f25b` | 241 ms | 0.854 in-domain; 0.690 OOD (upstream) |
 | [Strands Decider 2B](strands-decider-2b.md) | `strands-decider` | q4f16* · 1114 MB; q8 · 1821 MB | `31a83e02` | 719 ms | reference fixture max Δp 0.018 |
 | [Decision 2.0 Sol 2B](decision-2.0-sol-2b.md) | `decision2` | q4f16* · 1047 MB; q8 · 1722 MB | `5b3478e0` | 704 ms | 29.5 DI 0.2.1; q4f16/q8 max Δp 0.037 |
+| [Decision 2.0 Eos 0.8B](decision-2.0-eos-0.8b.md) | `decision2` | q8* · 697 MB; q4f16 · 440 MB | `6369be38` | 612 ms | 20.1 DI 0.2.1; q4f16/q8 score Δp 0.113 |
 | [DecisionTune 1.0](decisiontune-1.0.md) | `decision-tune` | fp32* · 1507 MB | `fc8bed9a` | 105 ms | 29.57 DI 0.2.1; card example reproduced |
 | [FRIDA-Decisions](frida-decisions.md) | `frida` | int8* · 1199 MB | `e8fc1056` | 467 ms | 0.891 razvilka int8; matches official OnnxJudge |
 
