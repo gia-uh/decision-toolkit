@@ -90,6 +90,7 @@ the latency.
 | `gliner2.5-decide` | English support/refund intent decisions | Fused export; check its card for the measured example and language limit. |
 | `laya` | Fast English one-label classification | Small and quick; good for thresholded classification. |
 | `laya-multilingual` | Multilingual decisions and classification | Choose this when the state is not English. |
+| `laya-typed-decisions` | Operational workflow triage | English specialist for agent traces, support, invoices and security. |
 | `julia-1` | Decisions where upstream parity matters | Verified against the reference implementation. |
 | `opendecider-nano` | Lightweight routing and classification | Small footprint; two variants. |
 | `open-jev-deberta-v3-large` | Quality-first DeBERTa decisions | Four quantizations, from edge to fp32 quality. |

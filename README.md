@@ -166,6 +166,7 @@ as a placeholder.
 | `julia-1` | `julia` | verified: 100/100 argmax parity, 329 ms | `fp32`* (618 MB) |
 | `opendecider-nano` | `opendecider` | official build; prompt ported from pinned code (530 ms) | `q8f16`* (469 MB); `fp16` (792 MB) |
 | `laya-multilingual` | `laya` | fused ONNX; upstream parity (37 ms) | `fp16`* (682 MB); `fp32` (1326 MB) |
+| `laya-typed-decisions` | `laya` | 0.766 typed-decisions; ECE 0.213; fp16 parity Δp 0.006 (130 ms) | `fp16`* (804 MB); `fp32` (1607 MB) |
 | `open-jev-deberta-v3-large` | `open-jev` | Open-Jev DeBERTa v3 large reproduction; 0.854 in-domain (241 ms) | `fp16`* (884 MB); `fp32` (1758 MB); `q4` (487 MB); `q4f16` (357 MB) |
 | `strands-decider-2b` | `strands-decider` | reference fixture match (719 ms) | `q4f16`* (1114 MB); `q8` (1821 MB) |
 | `decision-2.0-sol-2b` | `decision2` | 29.5 on Decision Index 0.2.1; 52.1 JevArena; q4f16/q8 Δp ≤ 0.037 (704 ms) | `q4f16`* (1047 MB); `q8` (1722 MB) |

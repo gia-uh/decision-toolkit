@@ -8,9 +8,9 @@ published on PyPI.
 ### Added
 
 - Catalog: `decision-2.0-sol-2b` (Decision 2.0, q4f16 + q8), `decision-2.0-eos-0.8b`
-  (Decision 2.0, q8 + q4f16), `decisiontune-1.0` (fp32) and
-  `frida-decisions` (int8), plus the `q4f16-mobile` edge variant of
-  `gliner2.5-decide`.
+  (Decision 2.0, q8 + q4f16), `decisiontune-1.0` (fp32),
+  `laya-typed-decisions` (fp16 + fp32) and `frida-decisions` (int8), plus the
+  `q4f16-mobile` edge variant of `gliner2.5-decide`.
 - Adapters: `decision2` (segmented CandidateHead readout), `decision-tune`
   (`[MASK]` linear readout) and `frida` (packed T5 rows), with FRIDA's packing
   ported from the MIT upstream.

@@ -1,0 +1,61 @@
+{
+  "suite": "bench/suites/smoke.jsonl",
+  "generated_at": "2026-12-11T22:20:15+00:00",
+  "repeats": 2,
+  "environment": {
+    "python": "3.13.2",
+    "platform": "Linux-6.14.6-061406-generic-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "onnxruntime": "1.31.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.4"
+  },
+  "models": {
+    "laya-typed-decisions": {
+      "variant": "fp16",
+      "cases": 1,
+      "parity": {
+        "cases": 1,
+        "matched": 1,
+        "accuracy": 1.0
+      },
+      "latency_ms": {
+        "runs": 2,
+        "p50": 130.48964550034725,
+        "p95": 130.8583471509337
+      },
+      "calibration": null,
+      "results": [
+        {
+          "id": "laya-typed-billing",
+          "matched": true,
+          "expected": {
+            "department": "billing"
+          },
+          "actual": {
+            "department": "billing"
+          },
+          "types": {
+            "department": "choice"
+          },
+          "confidence": {
+            "department": 0.8362383670040688
+          },
+          "latency_ms": [
+            130.89931400099886,
+            130.07997699969565
+          ],
+          "usage": {
+            "input_tokens": 74,
+            "output_tokens": 129,
+            "total_tokens": 203,
+            "estimated": true
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      ]
+    }
+  },
+  "ok": true
+}

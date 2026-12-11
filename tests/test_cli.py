@@ -644,8 +644,8 @@ def test_doctor_json(home, capsys):
         "opendecider",
         "strands-decider",
     ]
-    assert report["catalog_models"] == 12
-    assert report["catalog_variants"] == 22
+    assert report["catalog_models"] == 13
+    assert report["catalog_variants"] == 24
     assert report["cached_variants"] == 0
     assert "current_variant" in report
 

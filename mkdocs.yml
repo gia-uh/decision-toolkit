@@ -48,6 +48,7 @@ nav:
       - Julia 1: models/julia-1.md
       - OpenDecider nano: models/opendecider-nano.md
       - Laya multilingual: models/laya-multilingual.md
+      - Laya Typed-Decisions: models/laya-typed-decisions.md
       - Open-Jev DeBERTa v3 large: models/open-jev-deberta-v3-large.md
       - Strands Decider 2B: models/strands-decider-2b.md
       - Decision 2.0 Sol 2B: models/decision-2.0-sol-2b.md

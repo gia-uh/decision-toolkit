@@ -17,6 +17,7 @@ EXPECTED_IDS = {
     "gliner2.5-multi",
     "gliner2.5-decide",
     "laya",
+    "laya-typed-decisions",
     "julia-1",
     "opendecider-nano",
     "laya-multilingual",
@@ -146,3 +147,10 @@ def test_decision2_eos_defaults_to_q8():
     assert {variant.name for variant in model.variants} == {"q8", "q4f16"}
     assert model.default_variant.name == "q8"
     assert catalog.select_variant(model, "q4f16").role == "edge"
+
+
+def test_laya_typed_has_fp16_and_fp32_variants():
+    model = catalog.get("laya-typed-decisions")
+    assert {variant.name for variant in model.variants} == {"fp16", "fp32"}
+    assert model.default_variant.name == "fp16"
+    assert catalog.select_variant(model, "fp32").role == "quality"

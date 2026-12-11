@@ -527,6 +527,75 @@ CATALOG: tuple[CatalogModel, ...] = (
         ),
     ),
     CatalogModel(
+        id="laya-typed-decisions",
+        name="Laya Typed-Decisions",
+        adapter="laya",
+        license="apache-2.0",
+        params="421M",
+        architecture="ModernBERT-large + decision head",
+        languages="en",
+        status="m0",
+        capabilities=Capabilities(languages=("en",), max_context_tokens=1024),
+        notes="Laya fine-tune for four operational workflows: agent-trace observability, "
+              "customer service, invoice processing and security incidents. Specialist, "
+              "English-only; 0.766 on typed-decisions, ECE 0.213 (over-confident).",
+        variants=(
+            Variant(
+                name="fp16",
+                repo="onnx-community/laya-typed-decisions-ONNX",
+                files={
+                    "model": "onnx/model_fp16.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                extra_files=("onnx/model_fp16.onnx_data",),
+                quant="fp16",
+                size_mb=803.6,
+                role="default",
+                revision="79c441b22da79eb3727bb01e8452e29a32cfa548",
+                sha256={
+                    "model": "94c25ed9a1ebe3f13b85bdbd54cd20ed407fb1993e3993f3deda1bc5662b8ae1",
+                    "tokenizer": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+                    "config": "17276af4594edd2528024d1a23de7905e789f8befe659a47e337aa4ce144a226",
+                },
+                extra_sha256={
+                    "onnx/model_fp16.onnx_data": "2565dd3a00465c5c615502894176cdb96a528ad66256dd8d08eb0af3a0f73582",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=130.5,
+                parity={
+                    "baseline": "PyTorch fp32 (onnx-community card)",
+                    "max_probability_delta": 0.006,
+                    "note": "card: fp16 76.8% and fp32 76.8% on typed-decisions; "
+                            "local billing/urgency/refund fixture matches the expected shape",
+                },
+            ),
+            Variant(
+                name="fp32",
+                repo="onnx-community/laya-typed-decisions-ONNX",
+                files={
+                    "model": "onnx/model.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                extra_files=("onnx/model.onnx_data",),
+                quant="fp32",
+                size_mb=1607.1,
+                role="quality",
+                revision="79c441b22da79eb3727bb01e8452e29a32cfa548",
+                sha256={
+                    "model": "08a09f491df9efe9d5cbc96d8c5f22a3369951b58c9c64b568db588ab66c21d4",
+                    "tokenizer": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+                    "config": "17276af4594edd2528024d1a23de7905e789f8befe659a47e337aa4ce144a226",
+                },
+                extra_sha256={
+                    "onnx/model.onnx_data": "92778ebb6a278de5a7041b8a2f9449a05172264d99d8cf471a878ec50ae04741",
+                },
+                verified_at="2026-12-11",
+            ),
+        ),
+    ),
+    CatalogModel(
         id="open-jev-deberta-v3-large",
         name="Open-Jev DeBERTa v3 large",
         adapter="open-jev",
