@@ -46,6 +46,18 @@ JSONL, one case per line:
   questions currently contribute calibration pairs.
 - `ok` is false if any `expected` case does not match or a model fails to load.
 
+## Catalog update (2026-12-11)
+
+Python 3.13.2, ONNX Runtime 1.31.0, post-warmup, one smoke case per model:
+
+| Model | Variant | p50 ms | p95 ms | Parity |
+|---|---|---:|---:|---:|
+| `decision-2.0-sol-2b` | q4f16 | 704.0 | 709.2 | 1/1 |
+| `decisiontune-1.0` | fp32 | 104.7 | 105.3 | 1/1 |
+| `frida-decisions` | int8 | 467.3 | 468.6 | 1/1 |
+
+Full evidence: `bench/results/2026-12-11-phase1.json`.
+
 ## Current results (2026-10-20)
 
 Environment: Python 3.12.7, ONNX Runtime 1.23.2, tokenizers 0.22.1, numpy

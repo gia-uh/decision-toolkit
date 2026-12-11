@@ -278,6 +278,34 @@ CATALOG: tuple[CatalogModel, ...] = (
                     "note": "refund 0.944 matches the card; seat_change 0.593 vs card's change; sentiment positive vs card's mixed",
                 },
             ),
+            Variant(
+                name="q4f16-mobile",
+                repo="onnx-community/GLiNER2.5-Decide-mobile-ONNX",
+                files={
+                    "model": "onnx/model_q4f16.onnx",
+                    "tokenizer": "tokenizer.json",
+                },
+                extra_files=("onnx/model_q4f16.onnx_data",),
+                quant="q4/fp16",
+                size_mb=345.3,
+                role="edge",
+                revision="880d1921d315b44648c9f6c6fb6ea0b87dea2b62",
+                sha256={
+                    "model": "99a4e4c57fb15095a7e0aada14303d3d4f4ae0c3ce09c7b456a444bc2aff0dc2",
+                    "tokenizer": "3ad87d9ffe669147063e70850927dd2da90249e2acc5c8527f1eb65df467bcc8",
+                },
+                extra_sha256={
+                    "onnx/model_q4f16.onnx_data": "602b28f32ad602d84355de99deb3dcd549386a7ef3b8ab9c3bc4e9911e918974",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=735.4,
+                parity={
+                    "baseline": "GLiNER2.5-Decide q4f16 (original)",
+                    "cases": 42,
+                    "max_probability_delta": 0.028,
+                    "note": "mobile export quantizes the embedding lookup; no tensor above ~70 MB",
+                },
+            ),
         ),
     ),
     CatalogModel(
@@ -691,12 +719,199 @@ CATALOG: tuple[CatalogModel, ...] = (
             ),
         ),
     ),
+    CatalogModel(
+        id="decision-2.0-sol-2b",
+        name="Decision 2.0 Sol 2B",
+        adapter="decision2",
+        license="apache-2.0",
+        params="1.88B",
+        architecture="Qwen3.5-2B + candidate head",
+        languages="en",
+        status="m0",
+        capabilities=Capabilities(languages=("en",), max_context_tokens=16384),
+        notes="vLLM Semantic Router Decision 2.0 model: one prompt per question, "
+              "CandidateHead score at each option endpoint, choice/noul/score, 16k "
+              "context. q4f16 is the default size build; q8 is the quality build.",
+        variants=(
+            Variant(
+                name="q4f16",
+                repo="onnx-community/Decision-2.0-Sol-2B-ONNX",
+                files={
+                    "model": "onnx/model_q4f16.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                extra_files=("onnx/model_q4f16.onnx_data",),
+                quant="q4/fp16",
+                size_mb=1047.0,
+                role="default",
+                revision="5b3478e05ce3ddc63bcffb6c4915c5ad35d8ff18",
+                sha256={
+                    "model": "fa10c540385eb8df0199e6b4a4614a89b6537f7d3ddd90644e7948ae43728d74",
+                    "tokenizer": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+                    "config": "27f07619b5cd85b2518a1a2bdbb01c96386584586fda21b7003fbc72ed70f3f1",
+                },
+                extra_sha256={
+                    "onnx/model_q4f16.onnx_data": "0b711f5fe3c47ff1bde71b005ce34d1accb1c9c504fbd0e9254bffecc8fad40b",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=704.0,
+                parity={
+                    "baseline": "Decision 2.0 Sol 2B q8 ONNX",
+                    "cases": 3,
+                    "max_probability_delta": 0.0366,
+                    "note": "q4f16 vs q8 on the routing/receipt/urgency fixture; "
+                            "top choice and score level unchanged; q8 is the quality build",
+                },
+            ),
+            Variant(
+                name="q8",
+                repo="onnx-community/Decision-2.0-Sol-2B-ONNX",
+                files={
+                    "model": "onnx/model_quantized.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                extra_files=("onnx/model_quantized.onnx_data",),
+                quant="int8",
+                size_mb=1721.5,
+                role="quality",
+                revision="5b3478e05ce3ddc63bcffb6c4915c5ad35d8ff18",
+                sha256={
+                    "model": "bd5962b894fcba28e0837bf4d0186c47c3ce0b55e74968a626006bda90e00f29",
+                    "tokenizer": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+                    "config": "27f07619b5cd85b2518a1a2bdbb01c96386584586fda21b7003fbc72ed70f3f1",
+                },
+                extra_sha256={
+                    "onnx/model_quantized.onnx_data": "11f1e587daf6515d759e9557eebf1c21269c0051bfb13d9432ca017fdad11feb",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=4794.6,
+                parity={
+                    "baseline": "PyTorch reference (onnx-community card)",
+                    "cases": 11,
+                    "max_probability_delta": 0.017,
+                    "top1_changed": 0,
+                    "note": "card: 2/30 typed-decisions questions were near-ties; "
+                            "local q8 CPU latency is 4.8 s on this machine",
+                },
+            ),
+        ),
+    ),
+    CatalogModel(
+        id="decisiontune-1.0",
+        name="DecisionTune 1.0",
+        adapter="decision-tune",
+        license="apache-2.0",
+        params="395M",
+        architecture="ModernBERT-large + linear head",
+        languages="en",
+        status="m0",
+        capabilities=Capabilities(
+            question_types=("choice", "noul"),
+            max_context_tokens=8192,
+            languages=("en",),
+        ),
+        notes="395M English decision model: one sequence per question, a linear head "
+              "scores the [MASK] markers, choice and yes/no only. 8,192-token context; "
+              "ONNX fp32 is the only public build (no quantized ONNX).",
+        variants=(
+            Variant(
+                name="fp32",
+                repo="decision-tune/decisiontune-1.0",
+                files={
+                    "model": "onnx/model.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                quant="fp32",
+                size_mb=1506.7,
+                role="default",
+                revision="fc8bed9a4f8e0f64f2769e761e036b2ae555f78d",
+                sha256={
+                    "model": "cb78a8217d627fd7b17335c5d849184bd470d9c3d4dbc0537de7831162bd4c94",
+                    "tokenizer": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+                    "config": "de3aa35c31c0b6a7e1eed42c7f6195d20f6092c9846b1447888e42f914809890",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=104.7,
+                parity={
+                    "baseline": "PyTorch reference (card, 50-row parity)",
+                    "cases": 50,
+                    "top1": 1.0,
+                    "note": "local 'order arrived broken' example: shipping 0.712, "
+                            "tech 0.209, billing 0.079; no quantized ONNX is published",
+                },
+            ),
+        ),
+    ),
+    CatalogModel(
+        id="frida-decisions",
+        name="FRIDA-Decisions",
+        adapter="frida",
+        license="mit",
+        params="823M",
+        architecture="T5 encoder + scalar head",
+        languages="ru/en",
+        status="m0",
+        capabilities=Capabilities(
+            languages=("ru", "en"),
+            max_context_tokens=512,
+        ),
+        notes="Russian/English T5 encoder with packed rows: state once, every option "
+              "of every question in one pass, choice/noul/score. The int8 CPU build is "
+              "the only public ONNX; ranking is not projected onto the core vocabulary.",
+        variants=(
+            Variant(
+                name="int8",
+                repo="ai-forever/FRIDA-Decisions",
+                files={
+                    "model": "onnx/model_int8_pertoken.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "decisions_config": "decisions_config.json",
+                },
+                quant="int8",
+                size_mb=1199.0,
+                role="default",
+                revision="e8fc105679af2ab44e4c2e52b65d29db58166083",
+                sha256={
+                    "model": "09e17f504d100551108d2af96f20d0e8a5b4ee656bf39e18dd092d0115694124",
+                    "tokenizer": "4b815f794fc12229913719f4c0223d7f34b2571f6276b3e1758c17827798b826",
+                    "decisions_config": "e1131829a3023b17a9ea2a9df7be1ca2eb04d52ad5352c6314e156c9aedf164a",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=467.3,
+                parity={
+                    "baseline": "PyTorch bf16 FRIDA-Decisions (card)",
+                    "cases": 735,
+                    "accuracy": 0.891,
+                    "gpu_accuracy": 0.893,
+                    "top1_agreement": 0.9878,
+                    "note": "local ONNX output matches the official OnnxJudge exactly "
+                            "on the Russian fixture; 726/735 card decisions agree with bf16",
+                },
+            ),
+        ),
+    ),
 )
 
 CATALOG_BY_ID: dict[str, CatalogModel] = {model.id: model for model in CATALOG}
 
 #: Adapters that ship with the toolkit today.
-IMPLEMENTED_ADAPTERS = frozenset({"gliner2", "gliner2-decide", "julia", "laya", "opendecider", "open-jev", "strands-decider"})
+IMPLEMENTED_ADAPTERS = frozenset(
+    {
+        "decision-tune",
+        "decision2",
+        "frida",
+        "gliner2",
+        "gliner2-decide",
+        "julia",
+        "laya",
+        "opendecider",
+        "open-jev",
+        "strands-decider",
+    }
+)
 
 
 def get(model_id: str) -> CatalogModel | None:

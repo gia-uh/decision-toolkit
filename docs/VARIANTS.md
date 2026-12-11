@@ -38,6 +38,11 @@ other variant was selected with `dtk models use`.
 | `open-jev-deberta-v3-large` | `fp32` | `open-jev-deberta-v3-large@fp32` | fp32 | 1757.9 MB | quality | `dtk models download open-jev-deberta-v3-large --variant fp32` |
 | `strands-decider-2b` | `q4f16` * | `strands-decider-2b@q4f16` | q4/fp16 | 1113.6 MB | default | `dtk models download strands-decider-2b --variant q4f16` |
 | `strands-decider-2b` | `q8` | `strands-decider-2b@q8` | int8 | 1821.4 MB | quality | `dtk models download strands-decider-2b --variant q8` |
+| `gliner2.5-decide` | `q4f16-mobile` | `gliner2.5-decide@q4f16-mobile` | q4/fp16 | 345.3 MB | edge | `dtk models download gliner2.5-decide --variant q4f16-mobile` |
+| `decision-2.0-sol-2b` | `q4f16` * | `decision-2.0-sol-2b@q4f16` | q4/fp16 | 1047.0 MB | default | `dtk models download decision-2.0-sol-2b --variant q4f16` |
+| `decision-2.0-sol-2b` | `q8` | `decision-2.0-sol-2b@q8` | int8 | 1721.5 MB | quality | `dtk models download decision-2.0-sol-2b --variant q8` |
+| `decisiontune-1.0` | `fp32` * | `decisiontune-1.0@fp32` | fp32 | 1506.7 MB | default | `dtk models download decisiontune-1.0 --variant fp32` |
+| `frida-decisions` | `int8` * | `frida-decisions@int8` | int8 | 1199.0 MB | default | `dtk models download frida-decisions --variant int8` |
 
 Models with a single row have only one catalogued, verified build. That does
 not mean other conversions do not exist upstream; it means they have not passed

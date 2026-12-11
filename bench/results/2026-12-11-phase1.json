@@ -1,0 +1,151 @@
+{
+  "suite": "bench/suites/smoke.jsonl",
+  "generated_at": "2026-12-11T22:04:56+00:00",
+  "repeats": 2,
+  "environment": {
+    "python": "3.13.2",
+    "platform": "Linux-6.14.6-061406-generic-x86_64-with-glibc2.40",
+    "machine": "x86_64",
+    "onnxruntime": "1.31.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.4"
+  },
+  "models": {
+    "decision-2.0-sol-2b": {
+      "variant": "q4f16",
+      "cases": 1,
+      "parity": {
+        "cases": 1,
+        "matched": 1,
+        "accuracy": 1.0
+      },
+      "latency_ms": {
+        "runs": 2,
+        "p50": 703.972369499752,
+        "p95": 709.1791840497535
+      },
+      "calibration": null,
+      "results": [
+        {
+          "id": "decision-2.0-sol-billing",
+          "matched": true,
+          "expected": {
+            "team": "billing"
+          },
+          "actual": {
+            "team": "billing"
+          },
+          "types": {
+            "team": "choice"
+          },
+          "confidence": {
+            "team": 0.9694783057269029
+          },
+          "latency_ms": [
+            709.7577189997537,
+            698.1870199997502
+          ],
+          "usage": {
+            "input_tokens": 52,
+            "output_tokens": 97,
+            "total_tokens": 149,
+            "estimated": true
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      ]
+    },
+    "decisiontune-1.0": {
+      "variant": "fp32",
+      "cases": 1,
+      "parity": {
+        "cases": 1,
+        "matched": 1,
+        "accuracy": 1.0
+      },
+      "latency_ms": {
+        "runs": 2,
+        "p50": 104.70830849772028,
+        "p95": 105.2559535475666
+      },
+      "calibration": null,
+      "results": [
+        {
+          "id": "decisiontune-shipping",
+          "matched": true,
+          "expected": {
+            "team": "shipping"
+          },
+          "actual": {
+            "team": "shipping"
+          },
+          "types": {
+            "team": "choice"
+          },
+          "confidence": {
+            "team": 0.7119628127043266
+          },
+          "latency_ms": [
+            105.31680299754953,
+            104.09981399789103
+          ],
+          "usage": {
+            "input_tokens": 78,
+            "output_tokens": 84,
+            "total_tokens": 162,
+            "estimated": true
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      ]
+    },
+    "frida-decisions": {
+      "variant": "int8",
+      "cases": 1,
+      "parity": {
+        "cases": 1,
+        "matched": 1,
+        "accuracy": 1.0
+      },
+      "latency_ms": {
+        "runs": 2,
+        "p50": 467.2835629990004,
+        "p95": 468.5579026992855
+      },
+      "calibration": null,
+      "results": [
+        {
+          "id": "frida-russian-login",
+          "matched": true,
+          "expected": {
+            "topic": "login"
+          },
+          "actual": {
+            "topic": "login"
+          },
+          "types": {
+            "topic": "choice"
+          },
+          "confidence": {
+            "topic": 0.999426668359114
+          },
+          "latency_ms": [
+            465.8676299986837,
+            468.69949599931715
+          ],
+          "usage": {
+            "input_tokens": 69,
+            "output_tokens": 69,
+            "total_tokens": 138,
+            "estimated": true
+          },
+          "warnings": [],
+          "truncated": false
+        }
+      ]
+    }
+  },
+  "ok": true
+}

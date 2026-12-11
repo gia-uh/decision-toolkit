@@ -47,6 +47,17 @@ Environment: Python 3.12.7, ONNX Runtime 1.23.2, tokenizers 0.22.1, numpy
 Calibration smoke (`gliner2.5-multi`, 10 synthetic routing cases): accuracy
 `0.60`, Brier `0.173`, ECE `0.247`.
 
+2026-12-11 catalog update (Python 3.13.2, ONNX Runtime 1.31.0, post-warmup,
+one smoke case per model):
+
+| Model | Variant | p50 ms | p95 ms | Parity |
+|---|---|---:|---:|---:|
+| `decision-2.0-sol-2b` | q4f16 | 704.0 | 709.2 | 1/1 |
+| `decisiontune-1.0` | fp32 | 104.7 | 105.3 | 1/1 |
+| `frida-decisions` | int8 | 467.3 | 468.6 | 1/1 |
+
+Full evidence: `bench/results/2026-12-11-phase1.json`.
+
 2026-10-21 audit of the three added models (Python 3.13.2, ONNX Runtime
 1.31.0, post-warmup, one smoke case):
 

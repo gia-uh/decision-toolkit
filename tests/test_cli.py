@@ -633,6 +633,9 @@ def test_doctor_json(home, capsys):
     assert report["home"] == str(home.resolve())
     assert report["cached_models"] == []
     assert report["adapters"] == [
+        "decision-tune",
+        "decision2",
+        "frida",
         "gliner2",
         "gliner2-decide",
         "julia",
@@ -641,8 +644,8 @@ def test_doctor_json(home, capsys):
         "opendecider",
         "strands-decider",
     ]
-    assert report["catalog_models"] == 8
-    assert report["catalog_variants"] == 15
+    assert report["catalog_models"] == 11
+    assert report["catalog_variants"] == 20
     assert report["cached_variants"] == 0
     assert "current_variant" in report
 

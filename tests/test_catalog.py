@@ -10,6 +10,9 @@ from decision_toolkit import catalog
 from decision_toolkit.errors import ModelNotFoundError
 
 EXPECTED_IDS = {
+    "decision-2.0-sol-2b",
+    "decisiontune-1.0",
+    "frida-decisions",
     "gliner2.5-multi",
     "gliner2.5-decide",
     "laya",
@@ -105,3 +108,33 @@ def test_m0_variants_have_measured_evidence():
 def test_every_m0_model_has_a_card():
     for model in catalog.CATALOG:
         assert Path("docs/models", f"{model.id}.md").is_file(), model.id
+
+
+def test_decision2_has_edge_and_quality_quantizations():
+    model = catalog.get("decision-2.0-sol-2b")
+    assert {variant.name for variant in model.variants} == {"q4f16", "q8"}
+    assert model.default_variant.name == "q4f16"
+    assert any(name.endswith(".onnx_data") for name in model.default_variant.extra_files)
+    assert catalog.select_variant(model, "q8").role == "quality"
+
+
+def test_decisiontune_is_fp32_only_and_has_no_score():
+    model = catalog.get("decisiontune-1.0")
+    assert [variant.name for variant in model.variants] == ["fp32"]
+    assert model.capabilities.question_types == ("choice", "noul")
+    assert model.capabilities.max_context_tokens == 8192
+
+
+def test_frida_int8_declares_the_decisions_config():
+    model = catalog.get("frida-decisions")
+    variant = model.default_variant
+    assert variant.name == "int8"
+    assert set(variant.files) == {"model", "tokenizer", "decisions_config"}
+    assert model.capabilities.languages == ("ru", "en")
+
+
+def test_gliner_mobile_is_an_edge_variant_of_the_existing_model():
+    model = catalog.get("gliner2.5-decide")
+    mobile = catalog.select_variant(model, "q4f16-mobile")
+    assert mobile.role == "edge"
+    assert mobile.size_mb < model.default_variant.size_mb

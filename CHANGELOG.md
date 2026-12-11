@@ -3,6 +3,18 @@
 All notable changes to this project are documented here. Version `0.4.4` is
 published on PyPI.
 
+## [Unreleased]
+
+### Added
+
+- Catalog: `decision-2.0-sol-2b` (Decision 2.0, q4f16 + q8), `decisiontune-1.0`
+  (fp32) and `frida-decisions` (int8), plus the `q4f16-mobile` edge variant of
+  `gliner2.5-decide`.
+- Adapters: `decision2` (segmented CandidateHead readout), `decision-tune`
+  (`[MASK]` linear readout) and `frida` (packed T5 rows), with FRIDA's packing
+  ported from the MIT upstream.
+- Model cards and variant tables for the new models.
+
 ## [0.4.4] — 2026-10-21
 
 Documentation correction: removed the remaining wording that described

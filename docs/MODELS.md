@@ -94,6 +94,9 @@ the latency.
 | `opendecider-nano` | Lightweight routing and classification | Small footprint; two variants. |
 | `open-jev-deberta-v3-large` | Quality-first DeBERTa decisions | Four quantizations, from edge to fp32 quality. |
 | `strands-decider-2b` | Larger 2B decision model | Expect more memory and latency than the small models. |
+| `decision-2.0-sol-2b` | General decisions with 16k context | Choice, yes/no and score; q4f16 is the size build, q8 the quality build. |
+| `decisiontune-1.0` | Fast English routing and yes/no | 395M, 8k context; no score primitive. |
+| `frida-decisions` | Russian/English decisions | Packed T5 rows; 512-token state window. |
 
 The [model cards](models/README.md) contain the measured evidence, licenses,
 context notes and per-variant loading snippets. Do not choose a model from its

@@ -19,6 +19,9 @@ from typing import Any
 
 from ..errors import AdapterNotAvailableError, AdapterNotImplementedError
 from .base import Adapter
+from .decision2 import Decision2Adapter
+from .decision_tune import DecisionTuneAdapter
+from .frida import FridaAdapter
 from .gliner2 import Gliner2Adapter
 from .gliner2_decide import Gliner2DecideAdapter
 from .julia import JuliaAdapter
@@ -30,6 +33,9 @@ from .strands_decider import StrandsDeciderAdapter
 logger = logging.getLogger(__name__)
 
 ADAPTERS: dict[str, Any] = {
+    "decision2": Decision2Adapter,
+    "decision-tune": DecisionTuneAdapter,
+    "frida": FridaAdapter,
     "gliner2": Gliner2Adapter,
     "gliner2-decide": Gliner2DecideAdapter,
     "julia": JuliaAdapter,
@@ -43,6 +49,9 @@ ADAPTERS: dict[str, Any] = {
 #: ``gliner2`` has an alternative layout (one fused ``model`` or split
 #: ``encoder`` + ``classifier``), handled separately below.
 _REQUIRED_ROLES: dict[str, frozenset[str]] = {
+    "decision2": frozenset({"model", "tokenizer", "config"}),
+    "decision-tune": frozenset({"model", "tokenizer", "config"}),
+    "frida": frozenset({"model", "tokenizer", "decisions_config"}),
     "gliner2-decide": frozenset({"model", "tokenizer"}),
     "julia": frozenset({"model", "tokenizer"}),
     "laya": frozenset({"tokenizer", "config"}),
