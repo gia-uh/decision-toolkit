@@ -29,6 +29,7 @@ from .laya import LayaAdapter
 from .opendecider import OpendeciderAdapter
 from .openjev import OpenJevAdapter
 from .strands_decider import StrandsDeciderAdapter
+from .vela import VelaAdapter
 
 logger = logging.getLogger(__name__)
 
@@ -43,6 +44,7 @@ ADAPTERS: dict[str, Any] = {
     "opendecider": OpendeciderAdapter,
     "open-jev": OpenJevAdapter,
     "strands-decider": StrandsDeciderAdapter,
+    "vela3": VelaAdapter,
 }
 
 #: Fixed role requirements for the adapters that ship with the toolkit.
@@ -58,6 +60,7 @@ _REQUIRED_ROLES: dict[str, frozenset[str]] = {
     "opendecider": frozenset({"model", "tokenizer", "config"}),
     "open-jev": frozenset({"model", "tokenizer", "config"}),
     "strands-decider": frozenset({"model", "tokenizer", "config"}),
+    "vela3": frozenset({"tokenizer", "config"}),
 }
 
 _ENTRY_POINTS_LOADED = False
@@ -161,15 +164,15 @@ def validate_adapter_files(name: str, files: Any) -> None:
                 "'classifier' files"
             )
         return
-    if name == "laya":
+    if name in {"laya", "vela3"}:
         missing = {"tokenizer", "config"} - roles
         if missing:
             raise AdapterNotAvailableError(
-                f"adapter 'laya' needs roles {sorted(missing)}; got {sorted(roles)}"
+                f"adapter {name!r} needs roles {sorted(missing)}; got {sorted(roles)}"
             )
         if "model" not in roles and not {"encoder", "head"} <= roles:
             raise AdapterNotAvailableError(
-                "adapter 'laya' needs either a fused 'model' file or 'encoder' + 'head' files"
+                f"adapter {name!r} needs either a fused 'model' file or 'encoder' + 'head' files"
             )
         return
 

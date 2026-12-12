@@ -73,6 +73,16 @@ Laya Typed follow-up: fp16 p50 130.5 ms (p95 130.9), parity 1/1
 | `open-jev-deberta-v3-large` | fp16 | 241.2 | 1/1 |
 | `strands-decider-2b` | q4f16 | 719.3 | 1/1 |
 
+2026-12-11 additions (Python 3.13.2, ONNX Runtime 1.31.0, post-warmup):
+
+| Model | Variant | p50 ms | Parity |
+|---|---|---:|---:|
+| `gliner2.5-multi-decide` | fp16 | 106.1 | 5/5 |
+| `kivok-0.3b` | fp16 | 64.2 | 4/4 |
+| `vela3.1-pico-150m` | int8 | 23.5 | 5/5 |
+| `vela3.1-pico-150m` | fp32 | 40.7 | 1/1 |
+| `strands-decider-2b-v21` | q4f16 | 714.4 | 12/12 |
+
 Full evidence, per-case answers and environment metadata:
 [`bench/results/2026-10-20-smoke.json`](https://github.com/gia-uh/decision-toolkit/blob/main/bench/results/2026-10-20-smoke.json)
 and

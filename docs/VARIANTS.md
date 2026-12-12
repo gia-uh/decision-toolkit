@@ -25,6 +25,7 @@ other variant was selected with `dtk models use`.
 | --- | --- | --- | --- | ---: | --- | --- |
 | `gliner2.5-multi` | `fp16` * | `gliner2.5-multi@fp16` | fp16 | 577.1 MB | default | `dtk models download gliner2.5-multi --variant fp16` |
 | `gliner2.5-multi` | `fp32` | `gliner2.5-multi@fp32` | fp32 | 1131.9 MB | quality | `dtk models download gliner2.5-multi --variant fp32` |
+| `gliner2.5-multi-decide` | `fp16` * | `gliner2.5-multi-decide@fp16` | fp16 | 574.8 MB | default | `dtk models download gliner2.5-multi-decide --variant fp16` |
 | `gliner2.5-decide` | `q4f16` * | `gliner2.5-decide@q4f16` | q4/fp16 | 523.5 MB | default | `dtk models download gliner2.5-decide --variant q4f16` |
 | `laya` | `q8` * | `laya@q8` | int8 | 527.9 MB | default | `dtk models download laya --variant q8` |
 | `julia-1` | `fp32` * | `julia-1@fp32` | fp32 | 618.2 MB | default | `dtk models download julia-1 --variant fp32` |
@@ -34,12 +35,17 @@ other variant was selected with `dtk models use`.
 | `laya-multilingual` | `fp32` | `laya-multilingual@fp32` | fp32 | 1325.6 MB | quality | `dtk models download laya-multilingual --variant fp32` |
 | `laya-typed-decisions` | `fp16` * | `laya-typed-decisions@fp16` | fp16 | 803.6 MB | default | `dtk models download laya-typed-decisions --variant fp16` |
 | `laya-typed-decisions` | `fp32` | `laya-typed-decisions@fp32` | fp32 | 1607.1 MB | quality | `dtk models download laya-typed-decisions --variant fp32` |
+| `kivok-0.3b` | `fp16` * | `kivok-0.3b@fp16` | fp16 | 679.2 MB | default | `dtk models download kivok-0.3b --variant fp16` |
+| `kivok-0.3b` | `fp32` | `kivok-0.3b@fp32` | fp32 | 1322.8 MB | quality | `dtk models download kivok-0.3b --variant fp32` |
+| `vela3.1-pico-150m` | `int8` * | `vela3.1-pico-150m@int8` | int8 | 220.0 MB | default | `dtk models download vela3.1-pico-150m --variant int8` |
+| `vela3.1-pico-150m` | `fp32` | `vela3.1-pico-150m@fp32` | fp32 | 615.4 MB | quality | `dtk models download vela3.1-pico-150m --variant fp32` |
 | `open-jev-deberta-v3-large` | `q4f16` | `open-jev-deberta-v3-large@q4f16` | q4/fp16 | 357.0 MB | edge | `dtk models download open-jev-deberta-v3-large --variant q4f16` |
 | `open-jev-deberta-v3-large` | `fp16` * | `open-jev-deberta-v3-large@fp16` | fp16 | 883.5 MB | default | `dtk models download open-jev-deberta-v3-large --variant fp16` |
 | `open-jev-deberta-v3-large` | `q4` | `open-jev-deberta-v3-large@q4` | q4 | 486.7 MB | edge | `dtk models download open-jev-deberta-v3-large --variant q4` |
 | `open-jev-deberta-v3-large` | `fp32` | `open-jev-deberta-v3-large@fp32` | fp32 | 1757.9 MB | quality | `dtk models download open-jev-deberta-v3-large --variant fp32` |
 | `strands-decider-2b` | `q4f16` * | `strands-decider-2b@q4f16` | q4/fp16 | 1113.6 MB | default | `dtk models download strands-decider-2b --variant q4f16` |
 | `strands-decider-2b` | `q8` | `strands-decider-2b@q8` | int8 | 1821.4 MB | quality | `dtk models download strands-decider-2b --variant q8` |
+| `strands-decider-2b-v21` | `q4f16` * | `strands-decider-2b-v21@q4f16` | q4/fp16 | 1113.6 MB | default | `dtk models download strands-decider-2b-v21 --variant q4f16` |
 | `gliner2.5-decide` | `q4f16-mobile` | `gliner2.5-decide@q4f16-mobile` | q4/fp16 | 345.3 MB | edge | `dtk models download gliner2.5-decide --variant q4f16-mobile` |
 | `decision-2.0-sol-2b` | `q4f16` * | `decision-2.0-sol-2b@q4f16` | q4/fp16 | 1047.0 MB | default | `dtk models download decision-2.0-sol-2b --variant q4f16` |
 | `decision-2.0-sol-2b` | `q8` | `decision-2.0-sol-2b@q8` | int8 | 1721.5 MB | quality | `dtk models download decision-2.0-sol-2b --variant q8` |

@@ -32,7 +32,7 @@ uv pip install "decision-toolkit[onnx,server]" # + REST server (FastAPI)
 The project is managed with [uv](https://docs.astral.sh/uv/) and ships a committed `uv.lock`. Published
 wheels remain compatible with `pip` for environments that do not use uv.
 
-PyPI: <https://pypi.org/project/decision-toolkit/0.4.4/>. See
+PyPI: <https://pypi.org/project/decision-toolkit/0.5.0/>. See
 [docs/RELEASE.md](https://github.com/gia-uh/decision-toolkit/blob/main/docs/RELEASE.md)
 for the Trusted Publishing flow and clean-install checks.
 
@@ -161,14 +161,18 @@ as a placeholder.
 | id | adapter | verification | variants (default *) |
 | --- | --- | --- | --- |
 | `gliner2.5-multi` | `gliner2` | verified end-to-end (9/15, 353 ms) | `fp16`* (577 MB); `fp32` (1132 MB) |
+| `gliner2.5-multi-decide` | `gliner2-decide` | 5/5 top-1 vs PyTorch; fp16 Δp 2.4e-4 (106 ms) | `fp16`* (575 MB) |
 | `gliner2.5-decide` | `gliner2-decide` | fused export verified (refund 0.944, 912 ms; English-only) | `q4f16`* (524 MB); `q4f16-mobile` (345 MB) |
 | `laya` | `laya` | verified against torch (Δp ≤ 0.005) | `q8`* (528 MB) |
 | `julia-1` | `julia` | verified: 100/100 argmax parity, 329 ms | `fp32`* (618 MB) |
 | `opendecider-nano` | `opendecider` | official build; prompt ported from pinned code (530 ms) | `q8f16`* (469 MB); `fp16` (792 MB) |
 | `laya-multilingual` | `laya` | fused ONNX; upstream parity (37 ms) | `fp16`* (682 MB); `fp32` (1326 MB) |
 | `laya-typed-decisions` | `laya` | 0.766 typed-decisions; ECE 0.213; fp16 parity Δp 0.006 (130 ms) | `fp16`* (804 MB); `fp32` (1607 MB) |
+| `kivok-0.3b` | `laya` | 4/4 parity: fp32 Δlogit 8.2e-6, fp16 Δp 1.4e-4 (64 ms) | `fp16`* (679 MB); `fp32` (1323 MB) |
+| `vela3.1-pico-150m` | `vela3` | 5/5 top-1 vs PyTorch; int8 Δp 0.178 (24 ms) | `int8`* (220 MB); `fp32` (615 MB) |
 | `open-jev-deberta-v3-large` | `open-jev` | Open-Jev DeBERTa v3 large reproduction; 0.854 in-domain (241 ms) | `fp16`* (884 MB); `fp32` (1758 MB); `q4` (487 MB); `q4f16` (357 MB) |
 | `strands-decider-2b` | `strands-decider` | reference fixture match (719 ms) | `q4f16`* (1114 MB); `q8` (1821 MB) |
+| `strands-decider-2b-v21` | `strands-decider` | 12/12 top-1 vs PyTorch; Δp 0.075 (714 ms) | `q4f16`* (1114 MB) |
 | `decision-2.0-sol-2b` | `decision2` | 29.5 on Decision Index 0.2.1; 52.1 JevArena; q4f16/q8 Δp ≤ 0.037 (704 ms) | `q4f16`* (1047 MB); `q8` (1722 MB) |
 | `decision-2.0-eos-0.8b` | `decision2` | 20.1 on Decision Index 0.2.1; 53.9 JevArena; q4f16 vs q8 score Δp 0.113 (612 ms q8) | `q8`* (697 MB); `q4f16` (440 MB) |
 | `decisiontune-1.0` | `decision-tune` | 29.57 on Decision Index 0.2.1; card example reproduced (105 ms) | `fp32`* (1507 MB) |

@@ -257,13 +257,17 @@ are already downloaded.
 | Model | Variants (default *) | Quantization | Size |
 | --- | --- | --- | ---: |
 | `gliner2.5-multi` | `fp16`*, `fp32` | fp16 / fp32 | 577.1 / 1131.9 MB |
+| `gliner2.5-multi-decide` | `fp16`* | fp16 | 574.8 MB |
 | `gliner2.5-decide` | `q4f16`* | q4/fp16 | 523.5 MB |
 | `laya` | `q8`* | int8 | 527.9 MB |
 | `julia-1` | `fp32`* | fp32 | 618.2 MB |
 | `opendecider-nano` | `q8f16`*, `fp16` | int8/fp16 / fp16 | 468.8 / 791.9 MB |
 | `laya-multilingual` | `fp16`*, `fp32` | fp16 / fp32 | 681.8 / 1325.6 MB |
 | `open-jev-deberta-v3-large` | `fp16`*, `fp32`, `q4`, `q4f16` | fp16 / fp32 / q4 / q4-fp16 | 883.5 / 1757.9 / 486.7 / 357.0 MB |
+| `kivok-0.3b` | `fp16`*, `fp32` | fp16 / fp32 | 679.2 / 1322.8 MB |
+| `vela3.1-pico-150m` | `int8`*, `fp32` | int8 / fp32 | 220.0 / 615.4 MB |
 | `strands-decider-2b` | `q4f16`*, `q8` | q4-fp16 / int8 | 1113.6 / 1821.4 MB |
+| `strands-decider-2b-v21` | `q4f16`* | q4-fp16 | 1113.6 MB |
 
 Each row is also addressable over REST as `model = "<id>@<variant>"`; the alias
 is printed by `dtk models list` and by `dtk models variants <id>`.

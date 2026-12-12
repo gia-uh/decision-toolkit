@@ -15,7 +15,9 @@ EXPECTED_IDS = {
     "decisiontune-1.0",
     "frida-decisions",
     "gliner2.5-multi",
+    "gliner2.5-multi-decide",
     "gliner2.5-decide",
+    "kivok-0.3b",
     "laya",
     "laya-typed-decisions",
     "julia-1",
@@ -23,6 +25,8 @@ EXPECTED_IDS = {
     "laya-multilingual",
     "open-jev-deberta-v3-large",
     "strands-decider-2b",
+    "strands-decider-2b-v21",
+    "vela3.1-pico-150m",
 }
 
 
@@ -154,3 +158,38 @@ def test_laya_typed_has_fp16_and_fp32_variants():
     assert {variant.name for variant in model.variants} == {"fp16", "fp32"}
     assert model.default_variant.name == "fp16"
     assert catalog.select_variant(model, "fp32").role == "quality"
+
+
+def test_kivok_is_a_fused_laya_export():
+    model = catalog.get("kivok-0.3b")
+    assert model.adapter == "laya"
+    assert {variant.name for variant in model.variants} == {"fp16", "fp32"}
+    assert model.default_variant.name == "fp16"
+    assert model.default_variant.repo == "gia-uh/kivok-0.3b-ONNX"
+    assert catalog.select_variant(model, "fp32").role == "quality"
+
+
+def test_gliner_multi_decide_is_fp16_only():
+    model = catalog.get("gliner2.5-multi-decide")
+    assert model.adapter == "gliner2-decide"
+    assert [variant.name for variant in model.variants] == ["fp16"]
+    assert model.capabilities.max_context_tokens == 512
+
+
+def test_vela_defaults_to_split_int8():
+    model = catalog.get("vela3.1-pico-150m")
+    assert model.adapter == "vela3"
+    assert {variant.name for variant in model.variants} == {"int8", "fp32"}
+    default = model.default_variant
+    assert default.name == "int8"
+    assert set(default.files) == {"encoder", "head", "tokenizer", "config"}
+    assert model.capabilities.question_types == ("choice", "noul")
+    assert catalog.select_variant(model, "fp32").role == "quality"
+
+
+def test_strands_v21_is_a_separate_q4f16_model():
+    model = catalog.get("strands-decider-2b-v21")
+    assert model.adapter == "strands-decider"
+    assert [variant.name for variant in model.variants] == ["q4f16"]
+    assert model.default_variant.repo == "gia-uh/strands-decider-2b-hobson-v21-ONNX"
+    assert model.capabilities.max_context_tokens == 4096

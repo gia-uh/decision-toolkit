@@ -1043,6 +1043,258 @@ CATALOG: tuple[CatalogModel, ...] = (
             ),
         ),
     ),
+    CatalogModel(
+        id="kivok-0.3b",
+        name="Kivok 0.3B",
+        adapter="laya",
+        license="apache-2.0",
+        params="0.3B",
+        architecture="mmBERT-base + Laya decision head",
+        languages="ru/en",
+        status="m0",
+        capabilities=Capabilities(languages=("ru", "en"), max_context_tokens=1024),
+        notes="Russian/English Laya fine-tune for support routing, skill selection, "
+              "spam and prompt-injection checks. Fused ONNX export verified: fp32 "
+              "against PyTorch max |dlogit| 8.2e-6, fp16 against fp32 max |dp| 1.4e-4. "
+              "Dynamic int8 was tested and rejected (0.15 probability shift).",
+        variants=(
+            Variant(
+                name="fp16",
+                repo="gia-uh/kivok-0.3b-ONNX",
+                files={
+                    "model": "onnx/model_fp16.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                extra_files=("onnx/model_fp16.onnx_data",),
+                quant="fp16",
+                size_mb=679.2,
+                role="default",
+                revision="332363c895fab86af455cd581db80b2c95d3b845",
+                sha256={
+                    "model": "b1eb0d679744c2e4d049a602e169820b86999486b9cc08f52c0855fe23c5f46f",
+                    "tokenizer": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+                    "config": "9b1a927d305ade72677e84eec7e497cad74d153a34f5baf7640f5dcfb12feba0",
+                },
+                extra_sha256={
+                    "onnx/model_fp16.onnx_data": "d22f677524c61b527dcd35e7cd76eb9de385ab0d48fe65cdc4344ecedf372d02",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=64.2,
+                parity={
+                    "baseline": "Kivok 0.3B PyTorch fp32",
+                    "cases": 4,
+                    "max_logit_delta": 8.2e-6,
+                    "max_probability_delta": 1.4e-4,
+                    "choices_match": True,
+                    "note": "fp32 ONNX vs PyTorch, then fp16 vs fp32",
+                },
+            ),
+            Variant(
+                name="fp32",
+                repo="gia-uh/kivok-0.3b-ONNX",
+                files={
+                    "model": "onnx/model.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                extra_files=("onnx/model.onnx_data",),
+                quant="fp32",
+                size_mb=1322.8,
+                role="quality",
+                revision="332363c895fab86af455cd581db80b2c95d3b845",
+                sha256={
+                    "model": "0d91ca707531c72c3d06bce1fb6dfa62e7e2f39bdd09b950c2b85bf73812e0a5",
+                    "tokenizer": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+                    "config": "9b1a927d305ade72677e84eec7e497cad74d153a34f5baf7640f5dcfb12feba0",
+                },
+                extra_sha256={
+                    "onnx/model.onnx_data": "a6b074f9ce9513018b57d9f44d3ec6752d6bc771d0b74b973a3e9c77ba0e2c0b",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=58.0,
+                parity={
+                    "baseline": "Kivok 0.3B PyTorch fp32",
+                    "cases": 4,
+                    "max_logit_delta": 8.2e-6,
+                    "choices_match": True,
+                },
+            ),
+        ),
+    ),
+    CatalogModel(
+        id="gliner2.5-multi-decide",
+        name="GLiNER2.5 multi-Decide",
+        adapter="gliner2-decide",
+        license="apache-2.0",
+        params="287M",
+        architecture="mDeBERTa-v3-base + classifier",
+        languages="multi",
+        status="m0",
+        capabilities=Capabilities(languages=("multi",), max_context_tokens=512),
+        notes="Multilingual GLiNER2.5 classification fine-tune: one encoder pass, "
+              "one logit per label. fp16 575 MB, 103 ms/decision; top-1 matched "
+              "PyTorch classify_text on 5/5 real requests, fp16 vs fp32 max |dp| "
+              "2.4e-4. Source card: 56.7% exact match on fast-decisions.",
+        variants=(
+            Variant(
+                name="fp16",
+                repo="gia-uh/gliner2.5-multi-decide-ONNX",
+                files={
+                    "model": "onnx/model_fp16.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                extra_files=("onnx/model_fp16.onnx.data",),
+                quant="fp16",
+                size_mb=574.8,
+                role="default",
+                revision="9c486ff0f36f25ff216fd5f1b6046056c2fbc8ec",
+                sha256={
+                    "model": "2c9c0a0546531637964209cd574b9753050023b9f49d2a9ac5e1fc469688d1e9",
+                    "tokenizer": "c62446df87ae18ec98b133f8f84fc449a07cc89bbf8ef192a4cb5f9c53777a7a",
+                    "config": "24dbc785323a962fc73cef7206c85cd9d8639334e406c8a2c5794c1e28a2ea00",
+                },
+                extra_sha256={
+                    "onnx/model_fp16.onnx.data": "c5ab037f66b710edcb411773e5ce2a682caa8bc8ed9f9a7e0d20f25e7d09a1f3",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=106.1,
+                parity={
+                    "baseline": "PyTorch AutoExtractor.classify_text",
+                    "cases": 5,
+                    "top1_agreement": 1.0,
+                    "max_probability_delta": 2.4e-4,
+                    "note": "English support, banking, travel and sentiment plus a Spanish refund",
+                },
+            ),
+        ),
+    ),
+    CatalogModel(
+        id="vela3.1-pico-150m",
+        name="Vela 3.1 pico 150M",
+        adapter="vela3",
+        license="apache-2.0",
+        params="153M",
+        architecture="UltraBERT-150M + cosine/MLP readout",
+        languages="multi",
+        status="m0",
+        capabilities=Capabilities(
+            question_types=("choice", "noul"),
+            languages=("multi",),
+            max_context_tokens=32768,
+        ),
+        notes="Smallest Vela 3.1: choice and yes/no decisions from the source's "
+              "int8 encoder plus the exported decision head (220 MB, 69 ms), or one "
+              "fused fp32 graph (615 MB, 98 ms). Int8 split matched PyTorch top-1 "
+              "on 5/5 requests; largest probability move 0.178 on a Spanish case. "
+              "The source's span and router adapters are not part of this export.",
+        variants=(
+            Variant(
+                name="int8",
+                repo="gia-uh/vela3.1-pico-150m-ONNX",
+                files={
+                    "encoder": "onnx/encoder_q8_xdown.onnx",
+                    "head": "onnx/head.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                quant="int8",
+                size_mb=220.0,
+                role="default",
+                revision="0f7359543d0ec99c9abd61b1e4c2e600f425a9ef",
+                sha256={
+                    "encoder": "c6abb691c8660a244a1828f7fd9681fd7108054b0376d4d7136bcf869df65ace",
+                    "head": "3199c4d30281b88ada5602a06fe3a0257f0a311130170d0b32cbc395b3b78f4d",
+                    "tokenizer": "38734bb17ef19f84c67b5eb5692bea19801ffd02cb5c5ffc11429e76b0242e08",
+                    "config": "0f85860e8f52c039619eb3e998a6e8bfcd9e1657d567953011c4d49071c76d7b",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=23.5,
+                parity={
+                    "baseline": "PyTorch DecisionEncoder.predict",
+                    "cases": 5,
+                    "top1_agreement": 1.0,
+                    "max_probability_delta": 0.178,
+                    "note": "largest move on a Spanish refund; English cases <= 0.047",
+                },
+            ),
+            Variant(
+                name="fp32",
+                repo="gia-uh/vela3.1-pico-150m-ONNX",
+                files={
+                    "model": "onnx/model.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                quant="fp32",
+                size_mb=615.4,
+                role="quality",
+                revision="0f7359543d0ec99c9abd61b1e4c2e600f425a9ef",
+                sha256={
+                    "model": "89d5097d9463ee91b5e778509fb424279af8bc004556a421ce4a83833c769990",
+                    "tokenizer": "38734bb17ef19f84c67b5eb5692bea19801ffd02cb5c5ffc11429e76b0242e08",
+                    "config": "0f85860e8f52c039619eb3e998a6e8bfcd9e1657d567953011c4d49071c76d7b",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=40.7,
+                parity={
+                    "baseline": "PyTorch DecisionEncoder.predict",
+                    "cases": 1,
+                    "max_logit_delta": 2.4e-6,
+                    "choices_match": True,
+                },
+            ),
+        ),
+    ),
+    CatalogModel(
+        id="strands-decider-2b-v21",
+        name="Strands Decider 2B v21",
+        adapter="strands-decider",
+        license="apache-2.0",
+        params="2B",
+        architecture="Qwen3.5-2B + LoRA + pointer head",
+        languages="multi",
+        status="m0",
+        capabilities=Capabilities(languages=("multi",), max_context_tokens=4096),
+        notes="Hobson v21 update of the Strands Decider: Qwen3.5-2B-Base, rank-16 LoRA "
+              "and a pointer head. One prompt per question; choice/noul/score. "
+              "Source card: 176/231 JevBench public at 4096, ECE 0.064. ONNX q4f16 "
+              "matched PyTorch on 12/12 questions, worst |dp| 0.0751.",
+        variants=(
+            Variant(
+                name="q4f16",
+                repo="gia-uh/strands-decider-2b-hobson-v21-ONNX",
+                files={
+                    "model": "onnx/model_q4f16.onnx",
+                    "tokenizer": "tokenizer.json",
+                    "config": "config.json",
+                },
+                extra_files=("onnx/model_q4f16.onnx_data",),
+                quant="q4/fp16",
+                size_mb=1113.6,
+                role="default",
+                revision="4328ee846c1eb8e3e7929f10e9e1a074e2a0162f",
+                sha256={
+                    "model": "73d2036d2ce5a140b6e3f40ca4e4ebb63d109e1c9872ecfec9d1d426cc35ef66",
+                    "tokenizer": "a2cdd2e108566b09079afa8d266e9e65e7c280f27b771218237a06de5ba9cd86",
+                    "config": "576385f39709a0d584bd4a5848363f88fbdc82a05d1513fb4dff5dcfa08be115",
+                },
+                extra_sha256={
+                    "onnx/model_q4f16.onnx_data": "380ab926721d454751b250bc4824a0d6aeacb2cacad679a8693f562ebdde7a39",
+                },
+                verified_at="2026-12-11",
+                latency_ms_p50=714.4,
+                parity={
+                    "baseline": "PyTorch strands-decider v21 engine",
+                    "cases": 12,
+                    "top1_agreement": 1.0,
+                    "max_probability_delta": 0.0751,
+                    "note": "5 upstream fixture requests, 12 choice/noul/score questions",
+                },
+            ),
+        ),
+    ),
 )
 
 CATALOG_BY_ID: dict[str, CatalogModel] = {model.id: model for model in CATALOG}
@@ -1060,6 +1312,7 @@ IMPLEMENTED_ADAPTERS = frozenset(
         "opendecider",
         "open-jev",
         "strands-decider",
+        "vela3",
     }
 )
 

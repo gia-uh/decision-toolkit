@@ -177,6 +177,9 @@ def test_models_list_text(home, capsys):
         "laya-multilingual",
         "open-jev-deberta-v3-large",
         "strands-decider-2b",
+        "strands-decider-2b-v21",
+        "kivok-0.3b",
+        "vela3.1-pico-150m",
     ):
         assert model_id in output
     assert "d3-lite" not in output
@@ -192,7 +195,7 @@ def test_models_list_shows_all_cached_variants(home, fake_snapshot, capsys):
     store.download("gliner2.5-multi", variant="fp32")
     assert cli.main(["--home", str(home), "models", "list"]) == 0
     output = _out(capsys)
-    rows = [line for line in output.splitlines() if "gliner2.5-multi" in line]
+    rows = [line for line in output.splitlines() if "\tgliner2.5-multi\t" in line]
     assert len(rows) == 2
     assert any("fp16*" in row and "✓" in row for row in rows)
     assert any("fp32" in row and "✓" in row for row in rows)
@@ -643,9 +646,10 @@ def test_doctor_json(home, capsys):
         "open-jev",
         "opendecider",
         "strands-decider",
+        "vela3",
     ]
-    assert report["catalog_models"] == 13
-    assert report["catalog_variants"] == 24
+    assert report["catalog_models"] == 17
+    assert report["catalog_variants"] == 30
     assert report["cached_variants"] == 0
     assert "current_variant" in report
 

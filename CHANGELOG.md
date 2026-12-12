@@ -1,9 +1,9 @@
 # Changelog
 
-All notable changes to this project are documented here. Version `0.4.4` is
+All notable changes to this project are documented here. Version `0.5.0` is
 published on PyPI.
 
-## [Unreleased]
+## [0.5.0] — 2026-12-11
 
 ### Added
 
@@ -11,10 +11,15 @@ published on PyPI.
   (Decision 2.0, q8 + q4f16), `decisiontune-1.0` (fp32),
   `laya-typed-decisions` (fp16 + fp32) and `frida-decisions` (int8), plus the
   `q4f16-mobile` edge variant of `gliner2.5-decide`.
+- Catalog: `kivok-0.3b` (fp16 + fp32), `gliner2.5-multi-decide` (fp16),
+  `vela3.1-pico-150m` (int8 split + fp32) and `strands-decider-2b-v21`
+  (q4f16), with ONNX repositories under `gia-uh`.
 - Adapters: `decision2` (segmented CandidateHead readout), `decision-tune`
-  (`[MASK]` linear readout) and `frida` (packed T5 rows), with FRIDA's packing
-  ported from the MIT upstream.
+  (`[MASK]` linear readout), `frida` (packed T5 rows) and `vela3` (UltraBERT
+  decision head with split int8 encoder or fused fp32 graph).
 - Model cards and variant tables for the new models.
+- `research/2026-12-decision-models.md` analysis of the December 2026 open
+  decision-model landscape.
 
 ## [0.4.4] — 2026-10-21
 
@@ -255,6 +260,7 @@ README correction. No code or model behavior changed.
 - Typed `DecisionModel` API with lifecycle, batching, async, usage, warnings,
   normalized confidence, capabilities, structured events and atomic model store.
 
+[0.5.0]: https://pypi.org/project/decision-toolkit/0.5.0/
 [0.4.4]: https://pypi.org/project/decision-toolkit/0.4.4/
 [0.4.3]: https://pypi.org/project/decision-toolkit/0.4.3/
 [0.4.2]: https://pypi.org/project/decision-toolkit/0.4.2/

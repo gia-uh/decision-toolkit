@@ -87,14 +87,18 @@ the latency.
 | Model | Best first use | Notes |
 | --- | --- | --- |
 | `gliner2.5-multi` | General choice, yes/no and score decisions | Balanced CPU default; start here for routing and extraction-style decisions. |
+| `gliner2.5-multi-decide` | Multilingual label classification | 287M; one encoder pass, 512-token limit. |
 | `gliner2.5-decide` | English support/refund intent decisions | Fused export; check its card for the measured example and language limit. |
 | `laya` | Fast English one-label classification | Small and quick; good for thresholded classification. |
 | `laya-multilingual` | Multilingual decisions and classification | Choose this when the state is not English. |
 | `laya-typed-decisions` | Operational workflow triage | English specialist for agent traces, support, invoices and security. |
+| `kivok-0.3b` | Russian/English edge routing | 0.3B Laya fine-tune; smallest decision model in the catalog. |
+| `vela3.1-pico-150m` | Small multilingual routing and safety decisions | Choice and noul only; 32k context; int8 encoder. |
 | `julia-1` | Decisions where upstream parity matters | Verified against the reference implementation. |
 | `opendecider-nano` | Lightweight routing and classification | Small footprint; two variants. |
 | `open-jev-deberta-v3-large` | Quality-first DeBERTa decisions | Four quantizations, from edge to fp32 quality. |
 | `strands-decider-2b` | Larger 2B decision model | Expect more memory and latency than the small models. |
+| `strands-decider-2b-v21` | Larger 2B model, latest Hobson update | 176/231 JevBench; one prompt per question. |
 | `decision-2.0-sol-2b` | General decisions with 16k context | Choice, yes/no and score; q4f16 is the size build, q8 the quality build. |
 | `decision-2.0-eos-0.8b` | Smaller general decisions with 16k context | 0.8B; q8 is the default quality build, q4f16 the edge build. |
 | `decisiontune-1.0` | Fast English routing and yes/no | 395M, 8k context; no score primitive. |

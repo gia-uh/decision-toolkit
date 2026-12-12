@@ -43,14 +43,18 @@ nav:
       - Variants and quantization: VARIANTS.md
       - Model cards: models/README.md
       - GLiNER2.5 multi: models/gliner2.5-multi.md
+      - GLiNER2.5 multi-Decide: models/gliner2.5-multi-decide.md
       - GLiNER2.5-Decide: models/gliner2.5-decide.md
       - Laya: models/laya.md
       - Julia 1: models/julia-1.md
       - OpenDecider nano: models/opendecider-nano.md
       - Laya multilingual: models/laya-multilingual.md
       - Laya Typed-Decisions: models/laya-typed-decisions.md
+      - Kivok 0.3B: models/kivok-0.3b.md
+      - Vela 3.1 pico 150M: models/vela3.1-pico-150m.md
       - Open-Jev DeBERTa v3 large: models/open-jev-deberta-v3-large.md
       - Strands Decider 2B: models/strands-decider-2b.md
+      - Strands Decider 2B v21: models/strands-decider-2b-v21.md
       - Decision 2.0 Sol 2B: models/decision-2.0-sol-2b.md
       - Decision 2.0 Eos 0.8B: models/decision-2.0-eos-0.8b.md
       - DecisionTune 1.0: models/decisiontune-1.0.md
