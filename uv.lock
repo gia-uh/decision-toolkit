@@ -349,16 +349,16 @@ wheels = [
 
 [[package]]
 name = "decision-toolkit"
-version = "0.5.0"
+version = "0.5.1"
 source = { editable = "." }
 dependencies = [
     { name = "huggingface-hub" },
+    { name = "numpy" },
     { name = "pyyaml" },
 ]
 
 [package.optional-dependencies]
 onnx = [
-    { name = "numpy" },
     { name = "onnxruntime" },
     { name = "tokenizers" },
 ]
@@ -388,7 +388,7 @@ docs = [
 requires-dist = [
     { name = "fastapi", marker = "extra == 'server'", specifier = ">=0.115" },
     { name = "huggingface-hub", specifier = ">=0.23" },
-    { name = "numpy", marker = "extra == 'onnx'", specifier = ">=1.26" },
+    { name = "numpy", specifier = ">=1.26" },
     { name = "onnxruntime", marker = "extra == 'onnx'", specifier = ">=1.18" },
     { name = "opentelemetry-api", marker = "extra == 'tracing'", specifier = ">=1.25" },
     { name = "python-multipart", marker = "extra == 'server'", specifier = ">=0.0.9" },

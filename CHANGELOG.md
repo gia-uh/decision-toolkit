@@ -1,7 +1,18 @@
 # Changelog
 
-All notable changes to this project are documented here. Version `0.5.0` is
+All notable changes to this project are documented here. Version `0.5.1` is
 published on PyPI.
+
+## [0.5.1] — 2026-12-11
+
+### Fixed
+
+- The base wheel now declares `numpy` as a runtime dependency. `dtk` imports
+  the FRIDA packing helpers at startup, which import numpy; without the `onnx`
+  extra the CLI failed with `ModuleNotFoundError: No module named 'numpy'`.
+  The 0.5.0 release workflow stopped at the bare-wheel TestPyPI install check,
+  so PyPI and the GitHub release were not published. `numpy` moved from the
+  `onnx` extra to the core dependencies.
 
 ## [0.5.0] — 2026-12-11
 
@@ -260,6 +271,7 @@ README correction. No code or model behavior changed.
 - Typed `DecisionModel` API with lifecycle, batching, async, usage, warnings,
   normalized confidence, capabilities, structured events and atomic model store.
 
+[0.5.1]: https://pypi.org/project/decision-toolkit/0.5.1/
 [0.5.0]: https://pypi.org/project/decision-toolkit/0.5.0/
 [0.4.4]: https://pypi.org/project/decision-toolkit/0.4.4/
 [0.4.3]: https://pypi.org/project/decision-toolkit/0.4.3/
